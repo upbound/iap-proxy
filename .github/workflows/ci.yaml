@@ -32,9 +32,13 @@ jobs:
           go-version-file: go.mod
       - run: go vet ./...
       - run: go test ./...
+      # Scan with the Go we ship: go-version-input defaults to "stable", which beats go-version-file.
       - uses: golang/govulncheck-action@032d45514ae346b1db93c04b0c90b841c370344f # v1.1.0
         with:
+          go-version-input: ""
           go-version-file: go.mod
+          repo-checkout: false
+          cache: false
 
   image:
     needs: test
