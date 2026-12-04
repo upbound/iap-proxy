@@ -32,9 +32,8 @@ jobs:
           go-version-file: go.mod
       - run: go vet ./...
       - run: go test ./...
-      - uses: golang/govulncheck-action@032d45514ae346b1db93c04b0c90b841c370344f # v1.1.0
-        with:
-          go-version-file: go.mod
+      # Not govulncheck-action: its setup-go ignores the go.mod toolchain line, so it scans the wrong stdlib.
+      - run: go run golang.org/x/vuln/cmd/govulncheck@v1.10.0 ./...
 
   image:
     needs: test
